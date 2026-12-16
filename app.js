@@ -1,11 +1,18 @@
 const reservationForm = document.getElementById("reservation-form");
+const studentNumber = sessionStorage.getItem("studentNumber");
 
-reservationForm.addEventListener("submit", (event) => {
+// 学籍番号がないまま予約画面を開いたら、ログイン画面に戻す
+if (reservationForm && !studentNumber) {
+    location.replace("student_login.html");
+}
+
+reservationForm?.addEventListener("submit", (event) => {
     event.preventDefault();
 
     // 入力欄と選択欄の name 属性を使って値を取得する
     const formData = new FormData(reservationForm);
     const reservation = {
+        studentNumber,
         studentName: formData.get("name").trim(),
         faculty: formData.get("faculty").trim(),
         department: formData.get("department").trim(),
