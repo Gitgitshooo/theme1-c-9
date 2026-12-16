@@ -3,11 +3,88 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>キャリアapp</title>
+	<title>キャリアApp</title>
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<h1>キャリアapp</h1>
+	<h1>キャリアApp</h1>
+	<h2>管理者ページ</h2>
+
+	<form id="login-form">
+
+		<label for="admin-id">管理者ID:</label>
+		<input type="text" id="admin-id" name="admin-id" required>
+		<br>
+
+		<label for="password">パスワード:</label>
+		<input type="password" id="password" name="password" required>
+		<br>
+
+		<button type="submit">ログイン</button>
+	</form>
+
+	<form id="booth-form">
+
+		<fieldset>
+			<legend>日時の選択</legend>
+
+			<label for="date">日付:</label>
+			<select id="date" name="date" required>
+				<option value="">--選択してください--</option>
+				<option value="12月20日">12月20日</option>
+				<option value="12月21日">12月21日</option>
+				<option value="12月22日">12月22日</option>
+				<option value="12月23日">12月23日</option>
+				<option value="12月24日">12月24日</option>
+				<option value="12月25日">12月25日</option>
+				<option value="12月26日">12月26日</option>
+				<option value="12月27日">12月27日</option>
+			</select>
+			<br>
+
+			<label for="time">時間:</label>
+			<select id="time" name="time" required>
+				<option value="">--選択してください--</option>
+				<option value="10:00-10:30">10:00-10:30</option>
+				<option value="10:30-11:00">10:30-11:00</option>
+				<option value="11:00-11:30">11:00-11:30</option>
+				<option value="11:30-12:00">11:30-12:00</option>
+				<option value="13:00-13:30">13:00-13:30</option>
+				<option value="13:30-14:00">13:30-14:00</option>
+				<option value="14:00-14:30">14:00-14:30</option>
+				<option value="14:30-15:00">14:30-15:00</option>
+			</select>
+		</fieldset>
+
+		<fieldset>
+			<legend>ブースの状態</legend>
+
+			<label for="booth-1">ブース1:</label>
+			<select id="booth-1" name="booth-1">
+				<option value="空き">空き</option>
+				<option value="予約あり">予約あり</option>
+				<option value="利用停止">利用停止</option>
+			</select>
+			<br>
+
+			<label for="booth-2">ブース2:</label>
+			<select id="booth-2" name="booth-2">
+				<option value="空き">空き</option>
+				<option value="予約あり">予約あり</option>
+				<option value="利用停止">利用停止</option>
+			</select>
+			<br>
+
+			<label for="booth-3">ブース3:</label>
+			<select id="booth-3" name="booth-3">
+				<option value="空き">空き</option>
+				<option value="予約あり">予約あり</option>
+				<option value="利用停止">利用停止</option>
+			</select>
+		</fieldset>
+
+		<button type="submit">変更を保存する</button>
+	</form>
 	<script src="app.js"></script>
 </body>
 </html>

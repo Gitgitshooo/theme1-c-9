@@ -3,11 +3,68 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>キャリアapp</title>
+	<title>キャリアApp</title>
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<h1>キャリアapp</h1>
+	<h1>キャリアApp</h1>
+	<h2>ブースの予約はこちらから</h2>
+
+	<form id="reservation-form">
+
+		<label for="student-id">学生ID:</label>
+		<input type="text" id="student-id" name="student-id" required>
+		<br>
+
+		<label for="name">名前:</label>
+		<input type="text" id="name" name="name" required>
+		<br>
+
+		<label for="faculty">学部:</label>
+		<input type="text" id="faculty" name="faculty" required>
+		<br>
+
+		<label for="department">学科:</label>
+		<input type="text" id="department" name="department" required>
+		<br>
+
+		<label for="purpose">利用目的:</label>
+		<input type="text" id="purpose" name="purpose" required>
+		<br>
+
+		<fieldset>
+			<legend>希望日時の選択</legend>
+
+			<label for="date">希望日:</label>
+			<select id="date" name="date" required>
+				<option value="">--選択してください--</option>
+				<option value="12月20日">12月20日</option>
+				<option value="12月21日">12月21日</option>
+				<option value="12月22日">12月22日</option>
+				<option value="12月23日">12月23日</option>
+				<option value="12月24日">12月24日</option>
+				<option value="12月25日">12月25日</option>
+				<option value="12月26日">12月26日</option>
+				<option value="12月27日">12月27日</option>
+			</select>
+			<br>
+
+			<label for="time">希望時間:</label>
+			<select id="time" name="time" required>
+				<option value="">--選択してください--</option>
+				<option value="10:00-10:30">10:00-10:30</option>
+				<option value="10:30-11:00">10:30-11:00</option>
+				<option value="11:00-11:30">11:00-11:30</option>
+				<option value="11:30-12:00">11:30-12:00</option>
+				<option value="13:00-13:30">13:00-13:30</option>
+				<option value="13:30-14:00">13:30-14:00</option>
+				<option value="14:00-14:30">14:00-14:30</option>
+				<option value="14:30-15:00">14:30-15:00</option>
+			</select>
+		</fieldset>
+
+		<button type="submit">予約する</button>
+	</form>
 	<script src="app.js"></script>
 </body>
 </html>
