@@ -7,6 +7,7 @@ loginForm.addEventListener("submit", (event) => {
 	const password = document.getElementById("student-password").value;
 
 	if (studentNumber && password) {
+		sessionStorage.setItem("studentNumber", studentNumber);
 		window.location.href = "index.html";
 	}
 });
