@@ -28,14 +28,14 @@ reservationForm?.addEventListener("submit", (event) => {
     }
 
     // 予約ごとに異なるキーでブラウザに保存する
+    let storageKey;
     try {
-        const storageKey = `career-app:reservation:${crypto.randomUUID()}`;
+        storageKey = `career-app:reservation:${crypto.randomUUID()}`;
         localStorage.setItem(storageKey, JSON.stringify(reservation));
     } catch {
         alert("予約内容を保存できませんでした。");
         return;
     }
 
-    alert(`予約内容を保存しました。\n日時：${reservation.date} ${reservation.time}`);
-    reservationForm.reset();
+    location.href = `student_reserve_check.html?key=${encodeURIComponent(storageKey)}`;
 });
