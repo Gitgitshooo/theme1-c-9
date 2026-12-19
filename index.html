@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>キャリアApp</title>
 	<link rel="stylesheet" href="style.css">
+	<script src="app.js"></script>
 </head>
 <body>
 	<h1>キャリアApp</h1>
@@ -41,9 +42,17 @@
 		<input type="text" id="department" name="department" required>
 		<br>
 
-		<label for="purpose">利用目的:</label>
-		<input type="text" id="purpose" name="purpose" required>
-		<br>
+		<fieldset class="purpose-fieldset">
+			<legend>利用目的</legend>
+			<div class="purpose-options">
+				<label><input type="radio" name="purpose" value="インターンシップ" required>インターンシップ</label>
+				<label><input type="radio" name="purpose" value="説明会">説明会</label>
+				<label><input type="radio" name="purpose" value="面談">面談</label>
+				<label><input type="radio" name="purpose" value="面接">面接</label>
+				<label><input type="radio" name="purpose" value="筆記試験">筆記試験</label>
+				<label><input type="radio" name="purpose" value="グループディスカッション">グループディスカッション</label>
+			</div>
+		</fieldset>
 
 		<fieldset>
 			<legend>希望日時の選択</legend>
@@ -75,9 +84,7 @@
 				<option value="14:30-15:00">14:30-15:00</option>
 			</select>
 		</fieldset>
-
 		<button type="submit">予約する</button>
 	</form>
-	<script src="app.js"></script>
 </body>
 </html>

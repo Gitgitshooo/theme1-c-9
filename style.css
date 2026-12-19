@@ -82,6 +82,24 @@ fieldset {
     min-width: 0;
 }
 
+.purpose-options {
+    display: grid;
+    gap: 8px;
+}
+
+.purpose-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+input[type="radio"] {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
 legend {
     color: #c94f86;
     font-weight: bold;
