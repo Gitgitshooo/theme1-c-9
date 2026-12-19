@@ -3,11 +3,11 @@ const loginForm = document.getElementById("student-login-form");
 loginForm.addEventListener("submit", (event) => {
 	event.preventDefault();
 
-	const studentNumber = document.getElementById("student-number").value.trim();
-	const password = document.getElementById("student-password").value;
+	const studentID = document.getElementById("student-id").value.trim();
+	const studentPassword = document.getElementById("student-password").value;
 
-	if (studentNumber && password) {
-		sessionStorage.setItem("studentNumber", studentNumber);
+	if (studentID && studentPassword) {
+		sessionStorage.setItem("studentID", studentID);
 		window.location.href = "index.html";
 	}
 });
