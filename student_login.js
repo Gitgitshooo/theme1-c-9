@@ -8,6 +8,6 @@ loginForm.addEventListener("submit", (event) => {
 
 	if (studentID && studentPassword) {
 		sessionStorage.setItem("studentID", studentID);
-		window.location.href = "index.html";
+		window.location.href = "student_menu.html";
 	}
 });
