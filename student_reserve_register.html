@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>キャリアApp</title>
+	<link rel="stylesheet" href="style/style.css">
+	<script defer src="src/app.js"></script>
+</head>
+<body>
+	<h1>キャリアApp</h1>
+
+<div class="container">
+
+    <!-- 左側：画像 -->
+    <div class="left">
+
+        <h2>ブースの予約はこちらから</h2>
+
+        <img src="student.png"
+            alt="女子大生"
+            class="student-image">
+
+    </div>
+
+    <!-- 右側：予約フォーム -->
+    <div class="right">
+
+        <h2>予約フォーム</h2>
+		
+	<form id="reservation-form">
+
+		<label for="name">名前:</label>
+		<input type="text" id="name" name="name" required>
+		<br>
+
+		<label for="faculty">学部:</label>
+		<input type="text" id="faculty" name="faculty" required>
+		<br>
+
+		<label for="department">学科:</label>
+		<input type="text" id="department" name="department" required>
+		<br>
+
+		<fieldset class="purpose-fieldset">
+			<legend>利用目的</legend>
+			<div class="purpose-options">
+				<label><input type="radio" name="purpose" value="インターンシップ" required>インターンシップ</label>
+				<label><input type="radio" name="purpose" value="説明会">説明会</label>
+				<label><input type="radio" name="purpose" value="面談">面談</label>
+				<label><input type="radio" name="purpose" value="面接">面接</label>
+				<label><input type="radio" name="purpose" value="筆記試験">筆記試験</label>
+				<label><input type="radio" name="purpose" value="グループディスカッション">グループディスカッション</label>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend>希望日時の選択</legend>
+
+			<label for="date">希望日:</label>
+			<select id="date" name="date" required>
+				<option value="">--選択してください--</option>
+				<option value="12月20日">12月20日</option>
+				<option value="12月21日">12月21日</option>
+				<option value="12月22日">12月22日</option>
+				<option value="12月23日">12月23日</option>
+				<option value="12月24日">12月24日</option>
+				<option value="12月25日">12月25日</option>
+				<option value="12月26日">12月26日</option>
+				<option value="12月27日">12月27日</option>
+			</select>
+			<br>
+
+			<label for="time">希望時間:</label>
+			<select id="time" name="time" required>
+				<option value="">--選択してください--</option>
+				<option value="10:00-10:30">10:00-10:30</option>
+				<option value="10:30-11:00">10:30-11:00</option>
+				<option value="11:00-11:30">11:00-11:30</option>
+				<option value="11:30-12:00">11:30-12:00</option>
+				<option value="13:00-13:30">13:00-13:30</option>
+				<option value="13:30-14:00">13:30-14:00</option>
+				<option value="14:00-14:30">14:00-14:30</option>
+				<option value="14:30-15:00">14:30-15:00</option>
+			</select>
+		</fieldset>
+		<button type="submit">予約する</button>
+	</form>
+</body>
+</html>
