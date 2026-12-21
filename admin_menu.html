@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>キャリアApp</title>
+	<link rel="stylesheet" href="style.css">
+	<script defer src="admin_menu.js"></script>
+</head>
+<body>
+    <header>
+        <h1>キャリアApp</h1>
+        <h2>管理者メニュー</h2>
+    </header>
+
+    <main class="right">
+        <nav aria-label="管理者メニュー選択">
+            <form action="admin_reserve_status.html" method="get">
+                <button type="submit">予約状況照会画面</button>
+            </form>
+
+            <form action="admin_reserve_change.html" method="get">
+                <button type="submit">ブース状態変更画面</button>
+            </form>
+
+            <form action="student_reserve_register.html" method="get">
+                <button type="submit">予約登録画面</button>
+            </form>
+
+            <form action="student_reserve_cancel.html" method="get">
+                <button type="submit">予約キャンセル画面</button>
+            </form>
+        </nav>
+        <p><a id="logout-link" href="admin_login.html">ログアウト</a></p>
+    </main>
+</body>
+</html>
