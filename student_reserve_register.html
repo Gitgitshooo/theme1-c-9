@@ -71,20 +71,28 @@
 			</select>
 			<br>
 
-			<label for="time">希望時間:</label>
-			<select id="time" name="time" required>
-				<option value="">--選択してください--</option>
-				<option value="10:00-10:30">10:00-10:30</option>
-				<option value="10:30-11:00">10:30-11:00</option>
-				<option value="11:00-11:30">11:00-11:30</option>
-				<option value="11:30-12:00">11:30-12:00</option>
-				<option value="13:00-13:30">13:00-13:30</option>
-				<option value="13:30-14:00">13:30-14:00</option>
-				<option value="14:00-14:30">14:00-14:30</option>
-				<option value="14:30-15:00">14:30-15:00</option>
+			<label for="start-hour">希望開始時刻:</label>
+			<select id="start-hour" name="startHour" required>
+				<option value="">時</option>
+			</select>
+			<select id="start-minute" name="startMinute" required>
+				<option value="">分</option>
+			</select>
+			<br>
+
+			<label for="end-hour">希望終了時刻:</label>
+			<select id="end-hour" name="endHour" required>
+				<option value="">時</option>
+			</select>
+			<select id="end-minute" name="endMinute" required>
+				<option value="">分</option>
 			</select>
 		</fieldset>
 		<button type="submit">予約する</button>
 	</form>
+	<p id="reservation-result" role="status" aria-live="polite" hidden>
+		予約を保存しました。
+		<a id="reservation-check-link" href="student_reserve_check.html">予約内容を確認する</a>
+	</p>
 </body>
 </html>
