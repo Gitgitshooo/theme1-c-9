@@ -7,9 +7,23 @@ const studentFaculty = document.getElementById("student-faculty");
 const studentDepartment = document.getElementById("student-department");
 const reservationPurpose = document.getElementById("reservation-purpose");
 const reservationMessage = document.getElementById("reservation-message");
-const storageKey = new URLSearchParams(location.search).get("key");
+const studentIDForLookup = sessionStorage.getItem("studentID");
+const storageKeyFromUrl = new URLSearchParams(location.search).get("key");
 
 function displayReservation() {
+    let storageKey = storageKeyFromUrl;
+
+    if (!storageKey && studentIDForLookup) {
+        try {
+            storageKey = localStorage.getItem(
+                `career-app:reservation:last:${encodeURIComponent(studentIDForLookup)}`
+            );
+        } catch {
+            reservationMessage.textContent = "予約情報を読み込めませんでした。";
+            return;
+        }
+    }
+
     if (!storageKey) {
         reservationMessage.textContent = "確認できる予約情報がありません。";
         return;
