@@ -1,5 +1,11 @@
 const reservationDate = document.getElementById("reservation-date");
-const reservationTime = document.getElementById("reservation-time");
+const reservationStartTime = document.getElementById("reservation-start-time");
+const reservationEndTime = document.getElementById("reservation-end-time");
+const studentID = document.getElementById("student-id");
+const studentName = document.getElementById("student-name");
+const studentFaculty = document.getElementById("student-faculty");
+const studentDepartment = document.getElementById("student-department");
+const reservationPurpose = document.getElementById("reservation-purpose");
 const reservationMessage = document.getElementById("reservation-message");
 const storageKey = new URLSearchParams(location.search).get("key");
 
@@ -21,15 +27,23 @@ function displayReservation() {
             !reservation ||
             typeof reservation.date !== "string" ||
             !reservation.date.trim() ||
-            typeof reservation.time !== "string" ||
-            !reservation.time.trim()
+            typeof reservation.startTime !== "string" ||
+            !reservation.startTime.trim() ||
+            typeof reservation.endTime !== "string" ||
+            !reservation.endTime.trim()
         ) {
             reservationMessage.textContent = "予約情報が正しくありません。";
             return;
         }
 
         reservationDate.textContent = reservation.date;
-        reservationTime.textContent = reservation.time;
+        reservationStartTime.textContent = reservation.startTime;
+        reservationEndTime.textContent = reservation.endTime;
+        studentID.textContent = reservation.studentID || "";
+        studentName.textContent = reservation.studentName || "";
+        studentFaculty.textContent = reservation.faculty || "";
+        studentDepartment.textContent = reservation.department || "";
+        reservationPurpose.textContent = reservation.purpose || "";
         reservationMessage.textContent = "予約が確定しました。";
     } catch {
         reservationMessage.textContent = "予約情報を読み込めませんでした。";
