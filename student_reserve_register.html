@@ -5,6 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>キャリアApp</title>
 	<link rel="stylesheet" href="style/style.css">
+	<script defer src="src/reservation_store.js"></script>
 	<script defer src="src/app.js"></script>
 </head>
 <body>
@@ -71,6 +72,20 @@
 			</select>
 			<br>
 
+			<label for="booth">ブース:</label>
+			<select id="booth" name="booth" required>
+				<option value="">--選択してください--</option>
+				<option value="1">ブース1</option>
+				<option value="2">ブース2</option>
+				<option value="3">ブース3</option>
+				<option value="4">ブース4</option>
+				<option value="5">ブース5</option>
+				<option value="6">ブース6</option>
+				<option value="7">ブース7</option>
+				<option value="8">ブース8</option>
+			</select>
+			<br>
+
 			<label for="start-hour">希望開始時刻:</label>
 			<select id="start-hour" name="startHour" required>
 				<option value="">時</option>
@@ -91,6 +106,7 @@
 		</fieldset>
 		<button type="submit">予約する</button>
 	</form>
+	<p><a href="student_reserve_status.html">予約状況の表に戻る</a></p>
 	<p id="reservation-result" role="status" aria-live="polite" hidden>
 		予約を保存しました。
 		<a id="reservation-check-link" href="student_reserve_check.html">予約内容を確認する</a>

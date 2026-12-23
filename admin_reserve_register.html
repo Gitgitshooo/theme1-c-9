@@ -1,1 +1,111 @@
-//管理者予約登録画面
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>キャリアApp</title>
+	<link rel="stylesheet" href="style/style.css">
+	<script defer src="src/reservation_store.js"></script>
+	<script defer src="src/app.js"></script>
+	<script defer src="src/admin_reserve_register.js"></script>
+</head>
+<body data-role="admin">
+	<!-- 管理者予約登録画面: 予約の登録と、ブースの状態の変更を行う -->
+	<h1>キャリアApp</h1>
+	<main class="right status-page">
+		<p>管理者ページ</p>
+
+		<section aria-labelledby="booth-state-title">
+			<h2 id="booth-state-title">このブースの状態</h2>
+			<p id="booth-state-summary"></p>
+			<ul id="booth-state-list" class="booth-state-list"></ul>
+		</section>
+
+		<h2>予約フォーム</h2>
+	<form id="reservation-form">
+
+		<label for="student-id">学籍番号:</label>
+		<input type="text" id="student-id" name="studentID" required>
+		<br>
+
+		<label for="name">名前:</label>
+		<input type="text" id="name" name="name" required>
+		<br>
+
+		<label for="faculty">学部:</label>
+		<input type="text" id="faculty" name="faculty" required>
+		<br>
+
+		<label for="department">学科:</label>
+		<input type="text" id="department" name="department" required>
+		<br>
+
+		<fieldset class="purpose-fieldset">
+			<legend>利用目的</legend>
+			<div class="purpose-options">
+				<label><input type="radio" name="purpose" value="インターンシップ" required>インターンシップ</label>
+				<label><input type="radio" name="purpose" value="説明会">説明会</label>
+				<label><input type="radio" name="purpose" value="面談">面談</label>
+				<label><input type="radio" name="purpose" value="面接">面接</label>
+				<label><input type="radio" name="purpose" value="筆記試験">筆記試験</label>
+				<label><input type="radio" name="purpose" value="グループディスカッション">グループディスカッション</label>
+			</div>
+		</fieldset>
+
+		<fieldset>
+			<legend>希望日時の選択</legend>
+
+			<label for="date">希望日:</label>
+			<select id="date" name="date" required>
+				<option value="">--選択してください--</option>
+				<option value="12月20日">12月20日</option>
+				<option value="12月21日">12月21日</option>
+				<option value="12月22日">12月22日</option>
+				<option value="12月23日">12月23日</option>
+				<option value="12月24日">12月24日</option>
+				<option value="12月25日">12月25日</option>
+				<option value="12月26日">12月26日</option>
+				<option value="12月27日">12月27日</option>
+			</select>
+			<br>
+
+			<label for="booth">ブース:</label>
+			<select id="booth" name="booth" required>
+				<option value="">--選択してください--</option>
+				<option value="1">ブース1</option>
+				<option value="2">ブース2</option>
+				<option value="3">ブース3</option>
+				<option value="4">ブース4</option>
+				<option value="5">ブース5</option>
+				<option value="6">ブース6</option>
+				<option value="7">ブース7</option>
+				<option value="8">ブース8</option>
+			</select>
+			<br>
+
+			<label for="start-hour">希望開始時刻:</label>
+			<select id="start-hour" name="startHour" required>
+				<option value="">時</option>
+			</select>
+			<select id="start-minute" name="startMinute" required>
+				<option value="">分</option>
+			</select>
+			<br>
+
+			<label for="end-hour">希望終了時刻:</label>
+			<select id="end-hour" name="endHour" required>
+				<option value="">時</option>
+			</select>
+			<select id="end-minute" name="endMinute" required>
+				<option value="">分</option>
+			</select>
+			<p>利用可能時間: 9:00-17:00</p>
+		</fieldset>
+		<button type="submit">予約する</button>
+		<button type="button" id="close-booth">この日時を利用停止にする</button>
+	</form>
+	<p id="reservation-result" role="status" aria-live="polite" hidden>予約を保存しました。</p>
+	<p><a href="admin_reserve_status.html">予約状況の表に戻る</a></p>
+	</main>
+</body>
+</html>
