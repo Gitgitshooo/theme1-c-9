@@ -1,3 +1,34 @@
-//管理者予約状況照会画面
-//管理者が各日付の予約状況を確認するための画面である。
-//予約状況は、予約がある場合は「予約済み」、予約がない場合は「空き」と表示される。
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>キャリアApp</title>
+	<link rel="stylesheet" href="style/style.css">
+	<script defer src="src/reservation_store.js"></script>
+	<script defer src="src/status_table.js"></script>
+</head>
+<body data-role="admin">
+    <!--
+    管理者予約状況照会画面
+    管理者が各日付の予約状況を確認するための画面である。
+    -->
+    <h1>キャリアApp</h1>
+    <main class="right status-page">
+        <p>管理者ページ</p>
+        <h2>予約登録</h2>
+        <p>予約の登録や状態の変更をするマスをタップしてください。</p>
+        <label for="status-date">日付:</label>
+        <select id="status-date"></select>
+        <p>○空き　△一部空き　×予約済み　休 利用停止</p>
+        <p id="status-message" role="status" aria-live="polite"></p>
+        <table class="status-table">
+            <caption>ブース番号</caption>
+            <thead id="status-head"></thead>
+            <tbody id="status-body"></tbody>
+        </table>
+        <div id="status-detail" class="status-detail" aria-live="polite"></div>
+        <p><a href="admin_menu.html">メニューに戻る</a></p>
+    </main>
+</body>
+</html>
