@@ -3,16 +3,13 @@
 }
 /* 全体の背景 */
 body {
-    background-color: #fff0f5;
     font-family: "Yu Gothic", sans-serif;
     margin: 0;
     padding: 20px;
-    color: #59334d;
 }
 
 /* アプリのタイトル */
 h1 {
-    color: #c94f86;
     font-size: 28px;
     margin-bottom: 25px;
 }
@@ -32,7 +29,6 @@ h1 {
 }
 
 .left h2 {
-    color: #b83272;
     font-size: 25px;
 }
 
@@ -55,18 +51,16 @@ h1 {
     background-color: white;
     padding: 25px;
     border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(200,100,150,0.15);
 }
 
 .right h2 {
-    color: #c94f86;
     margin-top: 0;
 }
 
 /* 入力欄 */
 input, select {
     padding: 8px;
-    border: 1px solid #e8b6cc;
+    border: 1px solid;
     border-radius: 8px;
     margin: 5px 0;
     max-width: 100%;
@@ -75,7 +69,7 @@ input, select {
 
 /* 日時選択 */
 fieldset {
-    border: 2px solid #f5c2d8;
+    border: 2px solid;
     border-radius: 12px;
     margin-top: 15px;
     padding: 15px;
@@ -101,13 +95,11 @@ input[type="radio"] {
 }
 
 legend {
-    color: #c94f86;
     font-weight: bold;
 }
 
 /* 予約ボタン */
 button {
-    background-color: #e94f91;
     color: white;
     border: none;
     padding: 12px 30px;
@@ -116,11 +108,6 @@ button {
     cursor: pointer;
     margin-top: 15px;
 }
-
-button:hover {
-    background-color: #c93676;
-}
-
 
 /* 全体を少しコンパクトに */
 body {

@@ -1,0 +1,38 @@
+body {
+    background-color: #fff0f5;
+    color: #59334d;
+}
+
+h1 {
+    color: #c94f86;
+}
+
+.left h2 {
+    color: #b83272;
+}
+
+.right {
+    box-shadow: 0 5px 20px rgba(200, 100, 150, 0.15);
+}
+
+.right h2,
+legend {
+    color: #c94f86;
+}
+
+input,
+select {
+    border-color: #e8b6cc;
+}
+
+fieldset {
+    border-color: #f5c2d8;
+}
+
+button {
+    background-color: #e94f91;
+}
+
+button:hover {
+    background-color: #c93676;
+}
