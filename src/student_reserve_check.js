@@ -6,6 +6,7 @@ const studentName = document.getElementById("student-name");
 const studentFaculty = document.getElementById("student-faculty");
 const studentDepartment = document.getElementById("student-department");
 const reservationPurpose = document.getElementById("reservation-purpose");
+const reservationBooth = document.getElementById("reservation-booth");
 const reservationMessage = document.getElementById("reservation-message");
 const studentIDForLookup = sessionStorage.getItem("studentID");
 const storageKeyFromUrl = new URLSearchParams(location.search).get("key");
@@ -51,6 +52,7 @@ function displayReservation() {
         }
 
         reservationDate.textContent = reservation.date;
+        reservationBooth.textContent = reservation.booth ? `ブース${reservation.booth}` : "未指定";
         reservationStartTime.textContent = reservation.startTime;
         reservationEndTime.textContent = reservation.endTime;
         studentID.textContent = reservation.studentID || "";

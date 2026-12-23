@@ -318,3 +318,82 @@ button {
         max-width: 250px;
     }
 }
+
+/* =========================
+   予約状況の表
+========================= */
+.status-page {
+    max-width: 700px;
+    margin: auto;
+}
+
+.status-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.status-table caption {
+    margin-bottom: 5px;
+}
+
+.status-table th,
+.status-table td {
+    border: 1px solid #e8b6cc;
+    padding: 0;
+}
+
+.status-table th {
+    font-size: 12px;
+}
+
+.status-table .time-column {
+    width: 43px;
+}
+
+/* 全体の button 指定を、表の中では打ち消す */
+.status-table button {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background-color: white;
+    color: #59334d;
+    font-size: 16px;
+}
+
+.status-table button:hover {
+    background-color: #ffe3ee;
+}
+
+.status-table button:disabled {
+    cursor: default;
+}
+
+.status-table button.is-full,
+.status-table button.is-full:hover {
+    background-color: #f5b5cf;
+}
+
+.status-detail a {
+    display: block;
+    padding: 6px 0;
+}
+
+.status-table button.is-closed,
+.status-table button.is-closed:hover {
+    background-color: #cccccc;
+}
+
+.booth-state-list {
+    padding-left: 20px;
+}
+
+.booth-state-list button {
+    display: block;
+    margin: 5px 0 10px;
+    padding: 6px 12px;
+}
