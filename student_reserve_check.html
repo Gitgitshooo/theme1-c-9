@@ -6,9 +6,12 @@
 	<title>キャリアApp</title>
 	<link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/student.css">
+	<link rel="stylesheet" href="style/timeline.css">
+	<script defer src="src/reservation_store.js"></script>
 	<script defer src="src/student_reserve_check.js"></script>
+	<script defer src="src/status_table.js"></script>
 </head>
-<body>
+<body data-role="student-check">
     <h1>キャリアApp</h1>
     <main class="right">
         <h2>予約確認</h2>
@@ -22,6 +25,20 @@
         <p>希望開始時刻: <span id="reservation-start-time"></span></p>
         <p>希望終了時刻: <span id="reservation-end-time"></span></p>
         <p id="reservation-message" role="status" aria-live="polite"></p>
+        <section id="reservation-timeline" class="reservation-timeline" hidden>
+            <h3>予約タイムテーブル</h3>
+            <p>予約済みは桃色、確認中の予約は紫色、利用停止は灰色の時間帯で表示されます。</p>
+            <div class="status-date-control">
+                <label for="status-date">予約日:</label>
+                <select id="status-date"></select>
+            </div>
+            <div class="status-booth-control">
+                <label for="status-booth">ブース:</label>
+                <select id="status-booth"></select>
+            </div>
+            <p id="status-message" role="status" aria-live="polite"></p>
+            <div id="status-timeline" class="status-timeline" aria-label="予約タイムテーブル"></div>
+        </section>
         <a href="student_menu.html">メニューに戻る</a>
     </main>
 </body>

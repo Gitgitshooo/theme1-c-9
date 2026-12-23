@@ -8,6 +8,7 @@ const studentDepartment = document.getElementById("student-department");
 const reservationPurpose = document.getElementById("reservation-purpose");
 const reservationBooth = document.getElementById("reservation-booth");
 const reservationMessage = document.getElementById("reservation-message");
+const reservationTimeline = document.getElementById("reservation-timeline");
 const studentIDForLookup = sessionStorage.getItem("studentID");
 const storageKeyFromUrl = new URLSearchParams(location.search).get("key");
 
@@ -61,6 +62,17 @@ function displayReservation() {
         studentDepartment.textContent = reservation.department || "";
         reservationPurpose.textContent = reservation.purpose || "";
         reservationMessage.textContent = "予約が確定しました。";
+
+        if (
+            Number.isInteger(reservation.booth) &&
+            reservation.booth >= 1 &&
+            reservation.booth <= reservationStore.BOOTH_COUNT
+        ) {
+            document.body.dataset.timelineDate = reservation.date;
+            document.body.dataset.timelineBooth = String(reservation.booth);
+            document.body.dataset.timelineKey = storageKey;
+            reservationTimeline.hidden = false;
+        }
     } catch {
         reservationMessage.textContent = "予約情報を読み込めませんでした。";
     }
