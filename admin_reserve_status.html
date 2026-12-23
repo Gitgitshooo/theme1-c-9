@@ -6,6 +6,7 @@
 	<title>キャリアApp</title>
 	<link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/admin.css">
+	<link rel="stylesheet" href="style/timeline.css">
 	<script defer src="src/reservation_store.js"></script>
 	<script defer src="src/status_table.js"></script>
 </head>
@@ -15,20 +16,21 @@
     管理者が各日付の予約状況を確認するための画面である。
     -->
     <h1>キャリアApp</h1>
-    <main class="right status-page">
+    <main class="right status-page status-overview">
         <p>管理者ページ</p>
         <h2>予約登録</h2>
-        <p>予約の登録や状態の変更をするマスをタップしてください。</p>
-        <label for="status-date">日付:</label>
-        <select id="status-date"></select>
-        <p>○空き　△一部空き　×予約済み　休 利用停止</p>
+        <p>予約登録や状態の変更は、予約可能な時間帯を選択してください。</p>
+        <div class="status-date-control">
+            <label for="status-date">日付:</label>
+            <select id="status-date"></select>
+        </div>
+        <div class="status-booth-control">
+            <label for="status-booth">ブース:</label>
+            <select id="status-booth"></select>
+        </div>
+        <p>予約済みは桃色、利用停止は灰色の時間帯で表示されます。</p>
         <p id="status-message" role="status" aria-live="polite"></p>
-        <table class="status-table">
-            <caption>ブース番号</caption>
-            <thead id="status-head"></thead>
-            <tbody id="status-body"></tbody>
-        </table>
-        <div id="status-detail" class="status-detail" aria-live="polite"></div>
+        <div id="status-timeline" class="status-timeline" aria-label="予約タイムテーブル"></div>
         <p><a href="admin_menu.html">メニューに戻る</a></p>
     </main>
 </body>

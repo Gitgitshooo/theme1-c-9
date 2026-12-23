@@ -1,89 +1,44 @@
-// 学生と管理者で共通: ブース × 30分ごとの空き状況を表にする
-// <body data-role="admin"> の画面は、管理者用として動く
+// 学生と管理者で共通: ブースごとの予約時間をタイムラインにする
 const isAdmin = document.body.dataset.role === "admin";
-const SLOT_MINUTES = 30;
+const isReservationCheck = document.body.dataset.role === "student-check";
 
 const loginID = sessionStorage.getItem(isAdmin ? "adminId" : "studentID");
 const dateSelect = document.getElementById("status-date");
-const tableHead = document.getElementById("status-head");
-const tableBody = document.getElementById("status-body");
-const statusDetail = document.getElementById("status-detail");
+const boothSelect = document.getElementById("status-booth");
+const timeline = document.getElementById("status-timeline");
 const statusMessage = document.getElementById("status-message");
 const { BOOTH_COUNT, DATES, OPEN_MINUTES, CLOSE_MINUTES, toMinutes, toTime } = reservationStore;
+const TIMELINE_MINUTES = CLOSE_MINUTES - OPEN_MINUTES;
 
-if (!loginID) {
+if (!loginID && !isReservationCheck) {
     location.replace(isAdmin ? "admin_login.html" : "student_login.html");
 }
 
-for (const date of DATES) {
+const timelineDate = document.body.dataset.timelineDate;
+const highlightedReservationKey = document.body.dataset.timelineKey;
+for (const date of isReservationCheck ? [timelineDate].filter(Boolean) : DATES) {
     dateSelect.add(new Option(date, date));
+}
+if (isReservationCheck) {
+    dateSelect.disabled = true;
+}
+for (let booth = 1; booth <= BOOTH_COUNT; booth++) {
+    boothSelect.add(new Option(`ブース${booth}`, String(booth)));
+}
+if (isReservationCheck && document.body.dataset.timelineBooth) {
+    boothSelect.value = document.body.dataset.timelineBooth;
 }
 const today = new Date();
 const todayLabel = `${today.getMonth() + 1}月${today.getDate()}日`;
-if (DATES.includes(todayLabel)) {
+if (!isReservationCheck && DATES.includes(todayLabel)) {
     dateSelect.value = todayLabel;
 }
 
-function createHeaderCell(text, scope) {
-    const cell = document.createElement("th");
-    cell.scope = scope;
-    cell.textContent = text;
-    return cell;
-}
-
-function renderHead() {
-    const row = document.createElement("tr");
-    const timeHeader = createHeaderCell("時間", "col");
-    timeHeader.className = "time-column";
-    row.append(timeHeader);
-    for (let booth = 1; booth <= BOOTH_COUNT; booth++) {
-        const cell = createHeaderCell(String(booth), "col");
-        cell.setAttribute("aria-label", `ブース${booth}`);
-        row.append(cell);
+function getDisplayedBooths() {
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        return [Number(boothSelect.value)];
     }
-    tableHead.replaceChildren(row);
-}
-
-// 1マス内の予約済みの範囲(開始順)と、残りの空き範囲を求める
-function getSlotRanges(items, slotStart) {
-    const slotEnd = slotStart + SLOT_MINUTES;
-    const booked = items
-        .map((item) => ({
-            start: Math.max(toMinutes(item.startTime), slotStart),
-            end: Math.min(toMinutes(item.endTime), slotEnd),
-            isOwn: !isAdmin && item.studentID === loginID,
-            isClosure: item.isClosure === true,
-        }))
-        .filter((range) => range.start < range.end)
-        .sort((a, b) => a.start - b.start);
-
-    const free = [];
-    let cursor = slotStart;
-    for (const range of booked) {
-        if (range.start > cursor) {
-            free.push({ start: cursor, end: range.start });
-        }
-        cursor = Math.max(cursor, range.end);
-    }
-    if (cursor < slotEnd) {
-        free.push({ start: cursor, end: slotEnd });
-    }
-    return { booked, free };
-}
-
-// 予約済みの時間の範囲だけを、上から下へ向かって塗る
-function createGradient(booked, slotStart) {
-    const percent = (minutes) => `${((minutes - slotStart) / SLOT_MINUTES) * 100}%`;
-    const stops = booked.flatMap(({ start, end, isOwn, isClosure }) => {
-        const color = isClosure ? "#cccccc" : isOwn ? "#c9b6f5" : "#f5b5cf";
-        return [
-            `transparent ${percent(start)}`,
-            `${color} ${percent(start)}`,
-            `${color} ${percent(end)}`,
-            `transparent ${percent(end)}`,
-        ];
-    });
-    return `linear-gradient(to bottom, ${stops.join(", ")})`;
+    return Array.from({ length: BOOTH_COUNT }, (_, index) => index + 1);
 }
 
 function getRegisterUrl(booth, start) {
@@ -91,63 +46,129 @@ function getRegisterUrl(booth, start) {
     return `${isAdmin ? "admin" : "student"}_reserve_register.html?${params}`;
 }
 
-function showDetail(booth, free) {
-    const title = document.createElement("p");
-    title.textContent = `ブース${booth}の空き時間(選ぶと予約画面へ進みます)`;
-    const links = free.map(({ start, end }) => {
-        const link = document.createElement("a");
-        link.href = getRegisterUrl(booth, start);
-        link.textContent = `${toTime(start)}〜${toTime(end)} を予約する`;
-        return link;
-    });
-    statusDetail.replaceChildren(title, ...links);
-    statusDetail.scrollIntoView({ block: "nearest" });
+function setTimePosition(element, start, end) {
+    element.style.top = `${((start - OPEN_MINUTES) / TIMELINE_MINUTES) * 100}%`;
+    element.style.height = `${((end - start) / TIMELINE_MINUTES) * 100}%`;
 }
 
-function getState(booked, free) {
-    if (booked.length === 0) {
-        return "空き";
+function setSlotLabel(element, label, start, end) {
+    const height = ((end - start) / TIMELINE_MINUTES) * 480;
+    const range = `${toTime(start)}〜${toTime(end)}`;
+    if (height >= 34) {
+        element.textContent = `${label}\n${range}`;
+    } else if (height >= 18) {
+        element.textContent = range;
     }
-    if (free.length > 0) {
-        return "一部空き";
-    }
-    return booked.every((range) => range.isClosure) ? "利用停止" : "予約済み";
 }
 
-function createSlotButton(booth, slotStart, items) {
-    const { booked, free } = getSlotRanges(items, slotStart);
-    const hasOwn = booked.some((range) => range.isOwn);
-    const state = getState(booked, free);
+function createHourAxis() {
+    const axis = document.createElement("div");
+    axis.className = "timeline-axis";
+    axis.setAttribute("aria-label", "時刻");
 
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = hasOwn ? "★" : { 空き: "○", 一部空き: "△", 予約済み: "×", 利用停止: "休" }[state];
-    button.setAttribute(
-        "aria-label",
-        `ブース${booth} ${toTime(slotStart)} ${state}${hasOwn ? " 自分の予約あり" : ""}`
-    );
-    button.classList.toggle("is-full", state === "予約済み");
-    button.classList.toggle("is-closed", state === "利用停止");
-
-    if (booked.length > 0) {
-        button.style.backgroundImage = createGradient(booked, slotStart);
+    for (let hour = OPEN_MINUTES; hour <= CLOSE_MINUTES; hour += 60) {
+        const label = document.createElement("span");
+        label.className = "timeline-hour";
+        if (hour === OPEN_MINUTES) {
+            label.classList.add("is-first");
+        } else if (hour === CLOSE_MINUTES) {
+            label.classList.add("is-last");
+        }
+        label.textContent = toTime(hour);
+        label.style.top = `${((hour - OPEN_MINUTES) / TIMELINE_MINUTES) * 100}%`;
+        axis.append(label);
     }
+    return axis;
+}
 
-    // 管理者は、状態を編集できるようにどのマスからでも予約登録画面へ進む
-    if (isAdmin || state === "空き") {
-        button.addEventListener("click", () => {
-            location.href = getRegisterUrl(booth, free[0]?.start ?? slotStart);
-        });
-    } else if (state === "一部空き") {
-        button.addEventListener("click", () => showDetail(booth, free));
+function createTimelineHeader(booths) {
+    const header = document.createElement("div");
+    header.className = "timeline-header";
+    header.style.gridTemplateColumns = booths.length === 1
+        ? "48px minmax(0, 1fr)"
+        : `48px repeat(${booths.length}, minmax(0, 1fr))`;
+
+    const timeLabel = document.createElement("span");
+    timeLabel.className = "timeline-corner";
+    timeLabel.textContent = "時間";
+    header.append(timeLabel);
+
+    for (const booth of booths) {
+        const label = document.createElement("span");
+        label.className = "timeline-booth-heading";
+        label.textContent = `ブース${booth}`;
+        header.append(label);
+    }
+    return header;
+}
+
+function createOpenSlot(booth, start, end) {
+    const slot = document.createElement("a");
+    slot.className = "timeline-slot timeline-open-slot";
+    slot.href = getRegisterUrl(booth, start);
+    slot.setAttribute("aria-label", `ブース${booth} ${toTime(start)}〜${toTime(end)} 予約可能時間`);
+    slot.title = `ブース${booth} ${toTime(start)}〜${toTime(end)} 予約可能`;
+    setSlotLabel(slot, "予約可能", start, end);
+    setTimePosition(slot, start, end);
+    return slot;
+}
+
+function createReservationSlot(booth, item, start, end) {
+    const isHighlighted = item.key === highlightedReservationKey;
+    const isOwn = !isAdmin && item.studentID === loginID;
+    const label = item.isClosure
+        ? "利用停止"
+        : isHighlighted
+            ? "確認中の予約"
+            : isOwn
+                ? "自分の予約"
+                : "予約済み";
+    const slot = document.createElement(isAdmin ? "a" : "div");
+    slot.className = "timeline-slot timeline-reservation-slot";
+    if (item.isClosure) {
+        slot.classList.add("is-closed");
+    } else if (isHighlighted || isOwn) {
+        slot.classList.add("is-highlighted");
+    }
+    if (isAdmin) {
+        slot.href = getRegisterUrl(booth, start);
     } else {
-        button.disabled = true;
+        slot.setAttribute("role", "img");
     }
-    return button;
+    slot.setAttribute("aria-label", `ブース${booth} ${toTime(start)}〜${toTime(end)} ${label}`);
+    slot.title = `ブース${booth} ${toTime(start)}〜${toTime(end)} ${label}`;
+    setSlotLabel(slot, label, start, end);
+    setTimePosition(slot, start, end);
+    return slot;
 }
 
-function renderBody() {
-    statusDetail.replaceChildren();
+function getBoothRanges(items, booth) {
+    const bookings = items
+        .filter((item) => item.booth === booth)
+        .map((item) => ({
+            item,
+            start: Math.max(toMinutes(item.startTime), OPEN_MINUTES),
+            end: Math.min(toMinutes(item.endTime), CLOSE_MINUTES),
+        }))
+        .filter((range) => range.start < range.end)
+        .sort((a, b) => a.start - b.start || a.end - b.end);
+
+    const ranges = [];
+    let cursor = OPEN_MINUTES;
+    for (const booking of bookings) {
+        if (booking.start > cursor) {
+            ranges.push({ type: "open", start: cursor, end: booking.start });
+        }
+        ranges.push({ type: "booking", ...booking });
+        cursor = Math.max(cursor, booking.end);
+    }
+    if (cursor < CLOSE_MINUTES) {
+        ranges.push({ type: "open", start: cursor, end: CLOSE_MINUTES });
+    }
+    return ranges;
+}
+
+function renderTimeline() {
     statusMessage.textContent = "";
 
     let items;
@@ -157,29 +178,46 @@ function renderBody() {
             ...reservationStore.getClosures(dateSelect.value).map((closure) => ({ ...closure, isClosure: true })),
         ];
     } catch {
-        // 読み込めないときに「空き」と表示しないよう、表は空にする
-        tableBody.replaceChildren();
+        timeline.replaceChildren();
         statusMessage.textContent = "予約情報を読み込めませんでした。";
         return;
     }
 
-    const rows = [];
-    for (let slot = OPEN_MINUTES; slot < CLOSE_MINUTES; slot += SLOT_MINUTES) {
-        const row = document.createElement("tr");
-        row.append(createHeaderCell(toTime(slot), "row"));
-        for (let booth = 1; booth <= BOOTH_COUNT; booth++) {
-            const cell = document.createElement("td");
-            const boothItems = items.filter((item) => item.booth === booth);
-            cell.append(createSlotButton(booth, slot, boothItems));
-            row.append(cell);
+    const booths = getDisplayedBooths();
+    timeline.classList.toggle("is-mobile", booths.length === 1);
+    const header = createTimelineHeader(booths);
+    const body = document.createElement("div");
+    body.className = "timeline-body";
+    body.style.gridTemplateColumns = booths.length === 1
+        ? "48px minmax(0, 1fr)"
+        : `48px repeat(${booths.length}, minmax(0, 1fr))`;
+    body.append(createHourAxis());
+
+    for (const booth of booths) {
+        const lane = document.createElement("div");
+        lane.className = "timeline-lane";
+        if (booth === booths[0]) {
+            lane.classList.add("is-first-lane");
         }
-        rows.push(row);
+        lane.setAttribute("role", "group");
+        lane.setAttribute("aria-label", `ブース${booth}`);
+
+        for (const range of getBoothRanges(items, booth)) {
+            lane.append(
+                range.type === "open"
+                    ? createOpenSlot(booth, range.start, range.end)
+                    : createReservationSlot(booth, range.item, range.start, range.end)
+            );
+        }
+        body.append(lane);
     }
-    tableBody.replaceChildren(...rows);
+
+    timeline.replaceChildren(header, body);
 }
 
-renderHead();
-dateSelect.addEventListener("change", renderBody);
-// 「戻る」で表示し直した場合や、別のタブで予約した場合も最新にする
-window.addEventListener("pageshow", renderBody);
-window.addEventListener("storage", renderBody);
+renderTimeline();
+dateSelect.addEventListener("change", renderTimeline);
+boothSelect.addEventListener("change", renderTimeline);
+window.matchMedia("(max-width: 768px)").addEventListener("change", renderTimeline);
+window.addEventListener("pageshow", renderTimeline);
+window.addEventListener("storage", renderTimeline);

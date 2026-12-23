@@ -1,0 +1,201 @@
+.status-page.status-overview {
+    max-width: 1400px;
+}
+
+.reservation-timeline {
+    margin-top: 25px;
+}
+
+.status-date-control,
+.status-booth-control {
+    margin: 8px 0;
+}
+
+.status-booth-control {
+    display: none;
+}
+
+body[data-role="student-check"] .status-date-control {
+    display: none;
+}
+
+.status-timeline {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.timeline-header,
+.timeline-body {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: 1fr;
+    min-width: 850px;
+}
+
+.timeline-header {
+    min-height: 36px;
+    align-items: stretch;
+}
+
+.timeline-corner,
+.timeline-booth-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e8b6cc;
+    font-weight: bold;
+    text-align: center;
+}
+
+.timeline-body {
+    height: 480px;
+}
+
+.timeline-axis {
+    position: relative;
+    border-left: 1px solid #e8b6cc;
+}
+
+.timeline-hour {
+    position: absolute;
+    right: 3px;
+    z-index: 1;
+    padding: 0 2px;
+    background: white;
+    font-size: 11px;
+    transform: translateY(-50%);
+}
+
+.timeline-hour.is-first {
+    transform: none;
+}
+
+.timeline-hour.is-last {
+    transform: translateY(-100%);
+}
+
+.timeline-lane {
+    position: relative;
+    border-right: 1px solid #e8b6cc;
+    border-bottom: 1px solid #e8b6cc;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 59px,
+        #d9d9d9 59px,
+        #d9d9d9 60px
+    );
+}
+
+.timeline-slot {
+    position: absolute;
+    z-index: 1;
+    left: 2px;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 2px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    white-space: pre-line;
+}
+
+.timeline-open-slot {
+    border: 1px dashed #a9c5ad;
+    background: rgba(235, 248, 237, 0.9);
+    color: #35525c;
+}
+
+.timeline-open-slot:hover,
+.timeline-open-slot:focus-visible {
+    background: #d7efd9;
+}
+
+.timeline-reservation-slot {
+    z-index: 2;
+    border: 1px solid #d88eaa;
+    background: #f5b5cf;
+    color: #59334d;
+}
+
+.timeline-reservation-slot.is-closed {
+    border-color: #999;
+    background: #ccc;
+    color: #333;
+}
+
+.timeline-reservation-slot.is-highlighted {
+    border-color: #6b4bb8;
+    background: #c9b6f5;
+}
+
+.timeline-reservation-slot[href]:hover,
+.timeline-reservation-slot[href]:focus-visible {
+    filter: brightness(0.94);
+}
+
+.status-timeline a:focus-visible {
+    outline: 2px solid #287f9e;
+    outline-offset: -2px;
+}
+
+.status-timeline .timeline-header,
+.status-timeline .timeline-body {
+    box-sizing: border-box;
+}
+
+.status-timeline .timeline-header {
+    border-top: 1px solid #e8b6cc;
+}
+
+.status-timeline .timeline-lane.is-first-lane {
+    border-left: 1px solid #e8b6cc;
+}
+
+.status-timeline.is-mobile .timeline-header,
+.status-timeline.is-mobile .timeline-body,
+.status-timeline.is-mobile .timeline-lane {
+    min-width: 0;
+}
+
+.status-timeline.is-mobile .timeline-slot {
+    left: 3px;
+    right: 3px;
+    overflow-wrap: anywhere;
+}
+
+.status-timeline.is-mobile .timeline-axis {
+    min-width: 48px;
+}
+
+@media screen and (max-width: 768px) {
+    .status-booth-control {
+        display: block;
+    }
+
+    .timeline-header,
+    .timeline-body,
+    .timeline-lane {
+        min-width: 0;
+    }
+
+    .timeline-booth-heading {
+        font-size: 14px;
+    }
+
+    .timeline-slot {
+        left: 3px;
+        right: 3px;
+        overflow-wrap: anywhere;
+    }
+
+    .timeline-axis {
+        min-width: 48px;
+    }
+}
